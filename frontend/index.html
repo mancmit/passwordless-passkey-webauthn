@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebAuthn Demo with SimpleWebAuthn</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Import SimpleWebAuthn browser module from CDN -->
+  <script src="https://unpkg.com/@simplewebauthn/browser/dist/bundle/index.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WebAuthn Passkey Demo</h1>
+      <p class="subtitle">Using SimpleWebAuthn</p>
+    </header>
+
+    <div class="auth-status">
+      <div id="status-message">Not authenticated</div>
+      <div id="user-info" class="hidden">
+        <p>Logged in as: <span id="username-display"></span></p>
+        <button id="logout-button" class="btn danger">Log Out</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="register">Register</button>
+      <button class="tab-btn" data-tab="login">Login</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Registration Form -->
+      <div id="register" class="tab-pane active">
+        <h2>Register with Passkey</h2>
+        <form id="register-form">
+          <div class="form-group">
+            <label for="register-username">Username:</label>
+            <input type="text" id="register-username" required>
+          </div>
+          <button type="submit" class="btn primary">Register</button>
+        </form>
+        <div id="register-status" class="status-message"></div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login" class="tab-pane">
+        <h2>Login with Passkey</h2>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username:</label>
+            <input type="text" id="login-username" required>
+          </div>
+          <button type="submit" class="btn primary">Login</button>
+        </form>
+        <div id="login-status" class="status-message"></div>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <h3>How Passkeys Work</h3>
+      <p>Passkeys use WebAuthn to provide a secure, phishing-resistant authentication method:</p>
+      <ol>
+        <li><strong>Registration:</strong> Your device creates a unique cryptographic key pair</li>
+        <li><strong>Storage:</strong> The private key stays on your device, the public key goes to the server</li>
+        <li><strong>Authentication:</strong> Your device uses the private key to prove your identity</li>
+        <li><strong>Security:</strong> Biometric verification (TouchID, FaceID, Windows Hello) adds extra protection</li>
+      </ol>
+      <p>This demo shows a simple implementation using the SimpleWebAuthn library.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>Demo built with <a href="https://simplewebauthn.dev/" target="_blank">SimpleWebAuthn</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
